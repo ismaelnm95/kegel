@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1014">
+<meta name="description" content="Rutinas avanzadas de suelo pélvico (Kegel) con temporizador guiado y registro de sesiones.">
+<title>Kegel Pro · Rutinas avanzadas</title>
+<style>
+  :root{
+    --bg:#0e1014; --surface:#161920; --surface2:#1d212a; --border:#272c36;
+    --text:#e9ebf0; --muted:#9aa0ab; --faint:#666d79;
+    --contract:#ff7a59; --relax:#3ccfb4; --pulse:#ffd166; --bulge:#a78bfa; --rest:#6b8afd; --prep:#8a909c;
+    --accent:#ff7a59; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit;cursor:pointer}
+  a{color:var(--relax)}
+  header{position:sticky;top:0;z-index:10;background:rgba(14,16,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .head-in{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{font-weight:800;letter-spacing:-.02em;font-size:1.15rem;display:flex;align-items:center;gap:8px}
+  .brand-dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--contract),var(--bulge))}
+  nav{display:flex;gap:4px;margin-left:auto;background:var(--surface);padding:4px;border-radius:12px;border:1px solid var(--border)}
+  nav button{background:none;border:0;padding:8px 14px;border-radius:9px;color:var(--muted);font-weight:600;font-size:.92rem}
+  nav button.active{background:var(--surface2);color:var(--text)}
+  main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+  section.view{display:none}
+  section.view.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  h1{font-size:1.6rem;margin:4px 0 4px;letter-spacing:-.02em}
+  h2{font-size:1.2rem;margin:0 0 8px}
+  h3{font-size:1rem;margin:0 0 6px}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+  .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .muted{color:var(--muted)} .small{font-size:.85rem}
+  .btn{background:var(--surface2);border:1px solid var(--border);padding:10px 16px;border-radius:12px;font-weight:600}
+  .btn:hover{border-color:#3a404c}
+  .btn.primary{background:var(--accent);border-color:transparent;color:#1a0e0a}
+  .btn.primary:hover{filter:brightness(1.07)}
+  .btn.ghost{background:transparent}
+  .btn.danger{color:#ff8a8a}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .seg{display:inline-flex;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:3px}
+  .seg button{border:0;background:none;padding:7px 12px;border-radius:9px;color:var(--muted);font-weight:600}
+  .seg button.on{background:var(--text);color:var(--bg)}
+
+  /* Rutinas */
+  .settings-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .rcard{display:flex;flex-direction:column;gap:10px}
+  .rcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:var(--surface2);color:var(--muted);white-space:nowrap}
+  .rcard p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+  .rmeta{display:flex;gap:14px;font-size:.85rem;color:var(--muted)}
+  .rmeta b{color:var(--text)}
+  .last{font-size:.8rem;color:var(--faint)}
+
+  /* Entrenar */
+  .trainer{display:grid;gap:18px;justify-items:center;text-align:center}
+  .tr-head{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;text-align:left}
+  .stage{position:relative;width:min(300px,78vw);aspect-ratio:1}
+  .stage svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+  .ring-bg{fill:none;stroke:var(--surface2);stroke-width:8}
+  .ring{fill:none;stroke:var(--prep);stroke-width:8;stroke-linecap:round;transition:stroke .3s}
+  .orb{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.25),transparent 55%),var(--prep);
+       transition:transform .55s cubic-bezier(.3,.7,.3,1),background-color .3s;display:grid;place-items:center;box-shadow:0 0 60px -10px currentColor;color:var(--prep)}
+  .orb-num{font-size:clamp(2.6rem,12vw,4rem);font-weight:800;color:#0e1014;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+  .phase{font-size:1.5rem;font-weight:800;letter-spacing:-.01em;min-height:2.1rem}
+  .sub{color:var(--muted);min-height:1.4rem;margin-top:-10px}
+  .bar{width:100%;max-width:520px;height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+  .bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--relax),var(--contract));transition:width .2s linear}
+  .tr-stats{display:flex;justify-content:space-between;width:100%;max-width:520px;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-10px}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .controls .btn{min-width:120px;padding:13px 18px}
+  .next{font-size:.9rem;color:var(--faint)}
+  .toggles{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:.9rem;color:var(--muted)}
+  .toggles label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .empty{text-align:center;padding:50px 20px;color:var(--muted)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:.8rem;color:var(--muted)}
+  .legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--c)}
+
+  /* Historial */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+  .stat .v{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat .k{font-size:.8rem;color:var(--muted)}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:420px}
+  .cal .dl{font-size:.72rem;color:var(--faint);text-align:center}
+  .cal .d{aspect-ratio:1;border-radius:7px;background:var(--surface2);display:grid;place-items:center;font-size:.72rem;color:var(--faint)}
+  .cal .d.l1{background:rgba(60,207,180,.35);color:var(--text)}
+  .cal .d.l2{background:rgba(60,207,180,.6);color:#0e1014}
+  .cal .d.l3{background:var(--relax);color:#0e1014;font-weight:700}
+  .cal .d.today{outline:2px solid var(--text);outline-offset:1px}
+  .cal .d.future{opacity:.3}
+  .hist-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 12px}
+  select,input,textarea{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font:inherit}
+  textarea{width:100%;min-height:70px;resize:vertical}
+  .day-h{font-size:.82rem;font-weight:700;color:var(--muted);text-transform:capitalize;margin:18px 0 8px}
+  .entry{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+  .entry .time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.85rem;min-width:44px;padding-top:2px}
+  .entry .body{flex:1;min-width:0}
+  .entry .name{font-weight:700}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+  .badge{font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+  .badge.ok{color:var(--relax)} .badge.part{color:var(--pulse)}
+  .note{margin-top:6px;font-size:.88rem;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+  .del{background:none;border:0;color:var(--faint);font-size:1.1rem;padding:2px 6px;border-radius:8px}
+  .del:hover{color:#ff8a8a;background:var(--surface2)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+
+  /* Info */
+  .info{display:grid;gap:14px}
+  .info ul{margin:6px 0 0;padding-left:20px;color:var(--muted)}
+  .info li{margin:4px 0}
+  .plan{width:100%;border-collapse:collapse;font-size:.92rem}
+  .plan td{padding:8px 6px;border-top:1px solid var(--border);vertical-align:top}
+  .plan td:first-child{color:var(--muted);width:90px;font-weight:600}
+  .warn{border-color:#5a3a2a;background:#1d1613}
+
+  /* Diálogos */
+  dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;padding:22px;width:min(440px,92vw)}
+  dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
+  dialog h2{margin-bottom:4px}
+  .field{display:grid;gap:6px;margin:14px 0}
+  .field>span{font-size:.85rem;color:var(--muted);font-weight:600}
+  .rating{display:flex;gap:6px}
+  .rating button{flex:1;padding:9px 0;border-radius:10px;border:1px solid var(--border);background:var(--surface2);font-weight:700}
+  .rating button.on{background:var(--relax);color:#0e1014;border-color:transparent}
+  .dlg-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+  footer{max-width:960px;margin:0 auto;padding:0 16px 30px;color:var(--faint);font-size:.8rem;text-align:center}
+  @media (max-width:560px){ nav{margin-left:0;width:100%} nav button{flex:1;padding:8px 6px} }
+  @media (prefers-reduced-motion:reduce){ .orb{transition:background-color .3s} }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="brand"><span class="brand-dot"></span>Kegel Pro</div>
+    <nav>
+      <button data-view="rutinas" class="active">Rutinas</button>
+      <button data-view="entrenar">Entrenar</button>
+      <button data-view="historial">Historial</button>
+      <button data-view="info">Guía</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- RUTINAS -->
+  <section id="view-rutinas" class="view active">
+    <h1>Rutinas avanzadas</h1>
+    <p class="lead">Elige una rutina; el temporizador te dice cuándo apretar, sostener y soltar.</p>
+    <div class="settings-bar">
+      <div class="row">
+        <span class="muted small">Tiempo de sostén</span>
+        <div class="seg" id="multSeg"></div>
+      </div>
+      <span class="muted small" id="multHint"></span>
+    </div>
+    <div class="grid" id="routineList"></div>
+  </section>
+
+  <!-- ENTRENAR -->
+  <section id="view-entrenar" class="view">
+    <div id="trEmpty" class="empty card">
+      <h2>No hay rutina seleccionada</h2>
+      <p>Ve a <b>Rutinas</b> y pulsa <b>Empezar</b> en la que quieras hacer.</p>
+      <button class="btn primary" data-goto="rutinas">Ver rutinas</button>
+    </div>
+    <div id="trainer" class="trainer" hidden>
+      <div class="tr-head">
+        <div>
+          <h2 id="trName" style="margin:0"></h2>
+          <div class="muted small" id="trDesc"></div>
+        </div>
+        <button class="btn ghost small" data-goto="rutinas">Cambiar rutina</button>
+      </div>
+      <div class="stage">
+        <svg viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="ring-bg" cx="120" cy="120" r="110"/>
+          <circle class="ring" id="ring" cx="120" cy="120" r="110"/>
+        </svg>
+        <div class="orb" id="orb"><span class="orb-num" id="orbNum">—</span></div>
+      </div>
+      <div class="phase" id="phase" aria-live="polite"></div>
+      <div class="sub" id="sub"></div>
+      <div class="bar"><div id="bar"></div></div>
+      <div class="tr-stats"><span id="tElapsed">0:00</span><span id="tStep"></span><span id="tLeft">0:00</span></div>
+      <div class="controls">
+        <button class="btn primary" id="btnPlay">Empezar</button>
+        <button class="btn" id="btnSkip" disabled>Saltar paso</button>
+        <button class="btn danger" id="btnStop" disabled>Terminar</button>
+      </div>
+      <div class="next" id="next"></div>
+      <div class="toggles">
+        <label><input type="checkbox" id="optSound"> Sonido</label>
+        <label><input type="checkbox" id="optVib"> Vibración</label>
+        <span class="muted small">Barra espaciadora: pausar / seguir</span>
+      </div>
+      <div class="legend">
+        <span style="--c:var(--contract)">Apretar</span>
+        <span style="--c:var(--pulse)">Pulso máximo</span>
+        <span style="--c:var(--relax)">Soltar</span>
+        <span style="--c:var(--bulge)">Empuje suave</span>
+        <span style="--c:var(--rest)">Descanso</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORIAL -->
+  <section id="view-historial" class="view">
+    <h1>Historial</h1>
+    <p class="lead">Se guarda solo en este navegador. Exporta un respaldo de vez en cuando.</p>
+    <div class="stats" id="stats"></div>
+    <div class="card">
+      <h3>Últimas 5 semanas</h3>
+      <div class="cal" id="cal"></div>
+    </div>
+    <div class="hist-tools">
+      <select id="filter" aria-label="Filtrar por rutina"></select>
+      <button class="btn" id="btnManual">+ Registrar manualmente</button>
+    </div>
+    <div id="histList"></div>
+    <div class="actions">
+      <button class="btn" id="btnExport">Exportar respaldo (JSON)</button>
+      <button class="btn" id="btnImport">Importar respaldo</button>
+      <button class="btn" id="btnCsv">Exportar CSV</button>
+      <button class="btn danger" id="btnClear">Borrar todo</button>
+      <input type="file" id="fileImport" accept="application/json,.json" hidden>
+    </div>
+  </section>
+
+  <!-- INFO -->
+  <section id="view-info" class="view">
+    <h1>Guía rápida</h1>
+    <p class="lead">Estas rutinas asumen que ya sabes aislar bien el suelo pélvico y que haces Kegel básicos sin dificultad.</p>
+    <div class="info">
+      <div class="card">
+        <h3>Técnica</h3>
+        <ul>
+          <li>Aprieta como si cortaras el flujo de orina y retuvieras un gas a la vez, elevando hacia adentro y arriba.</li>
+          <li>Glúteos, abdomen y muslos quedan relajados. Respira con normalidad: no aguantes el aire.</li>
+          <li>Soltar es tan importante como apretar: en cada fase de descanso suelta por completo.</li>
+          <li>En sostenes largos usa ~70–80 % de tu fuerza; reserva el 100 % para los pulsos.</li>
+          <li>No hagas los ejercicios mientras orinas.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Plan semanal sugerido</h3>
+        <table class="plan">
+          <tr><td>Lunes</td><td>Resistencia larga + Relajación y reverse</td></tr>
+          <tr><td>Martes</td><td>Fibras rápidas + Sostener y pulsos</td></tr>
+          <tr><td>Miércoles</td><td>Pirámide</td></tr>
+          <tr><td>Jueves</td><td>Solo Relajación y reverse (recuperación)</td></tr>
+          <tr><td>Viernes</td><td>Elevador + Máxima resistencia</td></tr>
+          <tr><td>Sábado</td><td>Circuito avanzado</td></tr>
+          <tr><td>Domingo</td><td>Descanso</td></tr>
+        </table>
+        <p class="muted small" style="margin:10px 0 0">Para progresar, sube el tiempo de sostén (1.25×, 1.5×…) cuando completes la rutina con buena técnica tres veces seguidas.</p>
+      </div>
+      <div class="card">
+        <h3>Si los músculos ceden antes de tiempo</h3>
+        <ul>
+          <li>Suelta y espera el siguiente paso: una contracción mal hecha no suma.</li>
+          <li>Vuelve a 1× o usa el botón «Saltar paso». Al terminar se guarda el porcentaje completado.</li>
+        </ul>
+      </div>
+      <div class="card warn">
+        <h3>Cuándo parar</h3>
+        <ul>
+          <li>Si sientes dolor pélvico, dolor al orinar o en relaciones, o los síntomas empeoran, deja de entrenar y consulta a un fisioterapeuta de suelo pélvico o a un médico.</li>
+          <li>Más no siempre es mejor: un suelo pélvico demasiado tenso también da problemas. Respeta los días de descanso y la rutina de relajación.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Tus datos no salen de este dispositivo · Kegel Pro</footer>
+
+<!-- Diálogo guardar sesión -->
+<dialog id="saveDlg">
+  <form method="dialog" id="saveForm">
+    <h2 id="saveTitle">Sesión terminada</h2>
+    <div class="muted small" id="saveSummary"></div>
+    <div class="field">
+      <span>¿Qué tan exigente fue? (1 = fácil · 5 = al límite)</span>
+      <div class="rating" id="saveRating"></div>
+    </div>
+    <label class="field"><span>Nota (opcional)</span><textarea id="saveNote" placeholder="Ej.: fallé en los últimos sostenes de 30 s"></textarea></label>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" id="saveDiscard">Descartar</button>
+      <button type="submit" class="btn primary">Guardar en historial</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Diálogo registro manual -->
+<dialog id="manualDlg">
+  <form method="dialog" id="manualForm">
+    <h2>Registrar sesión</h2>
+    <div class="muted small">Para sesiones que hiciste sin la web.</div>
+    <label class="field"><span>Rutina</span><select id="mRoutine"></select></label>
+    <label class="field"><span>Fecha y hora</span><input type="datetime-local" id="mDate" required></label>
+    <label class="field"><span>Porcentaje completado</span><input type="number" id="mPct" min="1" max="100" value="100" required></label>
+    <div class="field"><span>Exigencia</span><div class="rating" id="mRating"></div></div>
+    <label class="field"><span>Nota (opcional)</span><textarea id="mNote"></textarea></label>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" id="mCancel">Cancelar</button>
+      <button type="submit" class="btn primary">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+
+/* ---------- Almacenamiento ---------- */
+const KEY_LOG = 'kegelpro.log.v1', KEY_SET = 'kegelpro.settings.v1';
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+};
+let settings = Object.assign({ mult: 1, sound: true, vibrate: true }, store.get(KEY_SET, {}));
+let log = store.get(KEY_LOG, []);
+if (!Array.isArray(log)) log = [];
+const saveSettings = () => store.set(KEY_SET, settings);
+const saveLog = () => { if(!store.set(KEY_LOG, log)) toast('No se pudo guardar (almacenamiento bloqueado)'); };
+
+/* ---------- Rutinas ---------- */
+const LABEL = {
+  prep:'Prepárate', contract:'Aprieta y mantén', relax:'Suelta por completo',
+  pulse:'¡Aprieta al máximo!', bulge:'Empuje suave hacia afuera', rest:'Descanso entre series'
+};
+const LVL = { prep:0, contract:1, relax:0, pulse:1.15, bulge:-0.35, rest:0 };
+const st = (k, s, g, l, lvl) => ({ k, s, g: g || '', l: l || LABEL[k], lvl: lvl === undefined ? LVL[k] : lvl });
+const h = (x, m) => Math.max(1, Math.round(x * m));
+
+function flicks(o, n, g){
+  for (let i = 1; i <= n; i++){
+    o.push(st('contract', 1, `${g} · ${i}/${n}`, 'Aprieta rápido'), st('relax', 1, `${g} · ${i}/${n}`, 'Suelta'));
+  }
+}
+function elevator(o, m, g){
+  for (let p = 1; p <= 5; p++) o.push(st('contract', 2, g, `Sube al piso ${p} de 5`, p / 5));
+  o.push(st('contract', h(6, m), g, 'Piso 5: mantén arriba', 1));
+  for (let p = 4; p >= 1; p--) o.push(st('contract', 2, g, `Baja al piso ${p} (controlado)`, p / 5));
+  o.push(st('relax', 10, g));
+}
+
+const ROUTINES = [
+  { id:'resistencia', name:'Resistencia larga', tag:'Fibras lentas',
+    desc:'15 contracciones sostenidas de 10 s al 70–80 % de tu fuerza, con descanso igual. Es la base del trabajo de resistencia.',
+    build: m => { const o=[]; for(let i=1;i<=15;i++){ const g=`Rep ${i}/15`; o.push(st('contract',h(10,m),g), st('relax',10,g)); } return o; } },
+  { id:'piramide', name:'Pirámide', tag:'Resistencia',
+    desc:'Sostenes que suben de 3 a 15 s y bajan de nuevo. El descanso dura lo mismo que el sostén anterior.',
+    build: m => { const o=[]; const H=[3,5,7,9,11,13,15,13,11,9,7,5,3];
+      H.forEach((x,i)=>{ const g=`Escalón ${i+1}/${H.length}`; const s=h(x,m); o.push(st('contract',s,g), st('relax',s,g)); }); return o; } },
+  { id:'flicks', name:'Fibras rápidas', tag:'Potencia',
+    desc:'3 series de 25 contracciones rápidas de 1 s (aprieta fuerte, suelta del todo). 45 s de descanso entre series.',
+    build: () => { const o=[]; for(let s=1;s<=3;s++){ flicks(o,25,`Serie ${s}/3`); if(s<3) o.push(st('rest',45,`Tras serie ${s}/3`)); } return o; } },
+  { id:'elevador', name:'Elevador', tag:'Control',
+    desc:'Subes la contracción por 5 «pisos» de intensidad, sostienes arriba y bajas piso a piso sin soltar de golpe. 6 repeticiones.',
+    build: m => { const o=[]; for(let i=1;i<=6;i++) elevator(o,m,`Rep ${i}/6`); return o; } },
+  { id:'combo', name:'Sostener y pulsos', tag:'Fuerza',
+    desc:'Sostén 8 s y, sin soltar, añade 5 pulsos al máximo encima. Luego suelta 12 s. 10 repeticiones.',
+    build: m => { const o=[]; for(let i=1;i<=10;i++){ const g=`Rep ${i}/10`; o.push(st('contract',h(8,m),g));
+      for(let p=1;p<=5;p++){ o.push(st('pulse',1,`${g} · pulso ${p}/5`), st('contract',1,`${g} · pulso ${p}/5`,'Mantén', .85)); }
+      o.push(st('relax',12,g)); } return o; } },
+  { id:'maximo', name:'Máxima resistencia', tag:'Fibras lentas',
+    desc:'5 sostenes de 30 s con 30 s de recuperación. Mantén la contracción estable y respira con calma durante todo el sostén.',
+    build: m => { const o=[]; for(let i=1;i<=5;i++){ const g=`Rep ${i}/5`; o.push(st('contract',h(30,m),g,'Mantén y respira'), st('relax',30,g)); } return o; } },
+  { id:'circuito', name:'Circuito avanzado', tag:'Mixta',
+    desc:'4 bloques seguidos: resistencia con poco descanso, fibras rápidas, elevadores y sostenes de 20 s. La rutina más completa.',
+    build: m => { const o=[];
+      for(let i=1;i<=6;i++){ const g=`A · Resistencia ${i}/6`; o.push(st('contract',h(10,m),g), st('relax',5,g)); }
+      o.push(st('rest',30,'Siguiente: fibras rápidas'));
+      flicks(o,20,'B · Serie 1/2'); o.push(st('rest',20,'B · Pausa')); flicks(o,20,'B · Serie 2/2');
+      o.push(st('rest',30,'Siguiente: elevadores'));
+      for(let i=1;i<=3;i++) elevator(o,m,`C · Elevador ${i}/3`);
+      o.push(st('rest',30,'Siguiente: sostenes largos'));
+      for(let i=1;i<=2;i++){ const g=`D · Sostén ${i}/2`; o.push(st('contract',h(20,m),g,'Mantén y respira'), st('relax',20,g)); }
+      return o; } },
+  { id:'relajacion', name:'Relajación y reverse', tag:'Coordinación',
+    desc:'Aprieta, suelta y luego haz un empuje suave hacia afuera (reverse Kegel) para alargar el músculo. Ideal para cerrar sesiones o en días de descanso.',
+    build: () => { const o=[]; for(let i=1;i<=10;i++){ const g=`Ciclo ${i}/10`;
+      o.push(st('contract',5,g), st('relax',5,g,'Suelta'), st('bulge',4,g), st('relax',6,g,'Respira profundo y suelta')); } return o; } }
+];
+const byId = id => ROUTINES.find(r => r.id === id);
+const totalOf = steps => steps.reduce((a, s) => a + s.s, 0);
+
+/* ---------- Utilidades ---------- */
+const fmt = sec => { sec = Math.max(0, Math.round(sec)); const m = Math.floor(sec/60), s = sec%60; return `${m}:${String(s).padStart(2,'0')}`; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+let toastTimer;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2200); }
+
+/* ---------- Navegación ---------- */
+function show(view){
+  $$('section.view').forEach(s => s.classList.toggle('active', s.id === 'view-' + view));
+  $$('nav button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  if (view === 'historial') renderHistory();
+  if (view === 'rutinas') renderRoutines();
+  window.scrollTo({ top: 0 });
+}
+$$('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+$$('[data-goto]').forEach(b => b.addEventListener('click', () => show(b.dataset.goto)));
+
+/* ---------- Vista Rutinas ---------- */
+const MULTS = [1, 1.25, 1.5, 2];
+function renderMult(){
+  $('#multSeg').innerHTML = MULTS.map(m => `<button data-m="${m}" class="${m===settings.mult?'on':''}">${String(m).replace('.',',')}×</button>`).join('');
+  $('#multHint').textContent = settings.mult === 1 ? 'Tiempos estándar' : `Sostenes ${Math.round((settings.mult-1)*100)} % más largos`;
+}
+$('#multSeg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  settings.mult = parseFloat(b.dataset.m); saveSettings(); renderRoutines();
+});
+function lastDone(rid){
+  const e = log.filter(x => x.rid === rid).sort((a,b) => b.ts.localeCompare(a.ts))[0];
+  if (!e) return 'Aún no la has hecho';
+  const d = new Date(e.ts), today = new Date(); const y = new Date(); y.setDate(y.getDate()-1);
+  const k = dayKey(d);
+  const when = k === dayKey(today) ? 'hoy' : k === dayKey(y) ? 'ayer' : d.toLocaleDateString('es', { day:'numeric', month:'short' });
+  return `Última vez: ${when}`;
+}
+function renderRoutines(){
+  renderMult();
+  $('#routineList').innerHTML = ROUTINES.map(r => {
+    const steps = r.build(settings.mult);
+    const holds = steps.filter(s => s.k === 'contract' || s.k === 'pulse').length;
+    return `<article class="card rcard">
+      <div class="top"><h3>${esc(r.name)}</h3><span class="tag">${esc(r.tag)}</span></div>
+      <p>${esc(r.desc)}</p>
+      <div class="rmeta"><span><b>${fmt(totalOf(steps))}</b> min</span><span><b>${holds}</b> contracciones</span></div>
+      <div class="row" style="justify-content:space-between">
+        <span class="last">${lastDone(r.id)}</span>
+        <button class="btn primary" data-start="${r.id}">Empezar</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+$('#routineList').addEventListener('click', e => {
+  const b = e.target.closest('[data-start]'); if (!b) return;
+  if (T && T.started && !T.finished && !confirm('Hay una sesión en curso. ¿Abandonarla y cambiar de rutina?')) return;
+  if (T && T.running) pause();
+  loadRoutine(byId(b.dataset.start));
+  show('entrenar');
+});
+
+/* ---------- Audio / vibración / pantalla ---------- */
+let ac = null;
+function ensureAudio(){
+  if (!settings.sound) return;
+  try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch(e){ ac = null; }
+}
+function beep(freq, dur, gain = 0.18, delay = 0){
+  if (!settings.sound || !ac) return;
+  try {
+    const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + 0.02);
+  } catch(e){}
+}
+function vib(p){ if (settings.vibrate && navigator.vibrate) { try { navigator.vibrate(p); } catch(e){} } }
+function cue(step){
+  const quick = step.s <= 1;
+  switch(step.k){
+    case 'contract': beep(quick ? 820 : 880, quick ? .06 : .16, quick ? .1 : .18); vib(quick ? 30 : 180); break;
+    case 'pulse': beep(1180, .07, .2); vib(50); break;
+    case 'relax': beep(quick ? 520 : 440, quick ? .05 : .22, quick ? .08 : .16); if (!quick) vib(70); break;
+    case 'bulge': beep(330, .3, .16); vib([60,60,60]); break;
+    case 'rest': beep(523, .14); beep(659, .18, .16, .16); vib([100,80,100]); break;
+    case 'prep': beep(600, .1, .12); break;
+  }
+}
+function finishSound(){ [523,659,784,1047].forEach((f,i) => beep(f, .25, .18, i*.13)); vib([150,80,150,80,300]); }
+let wake = null;
+async function acquireWake(){ try { if ('wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch(e){} }
+function releaseWake(){ try { if (wake) wake.release(); } catch(e){} wake = null; }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && T && T.running) acquireWake(); });
+
+/* ---------- Motor del temporizador ---------- */
+const COLORS = { prep:'var(--prep)', contract:'var(--contract)', relax:'var(--relax)', pulse:'var(--pulse)', bulge:'var(--bulge)', rest:'var(--rest)' };
+const CIRC = 2 * Math.PI * 110;
+const PREP = 5;
+let T = null, ticker = null;
+
+function loadRoutine(r){
+  const steps = [st('prep', PREP, '', 'Prepárate · relaja abdomen y glúteos'), ...r.build(settings.mult)];
+  const cum = [0]; steps.forEach(s => cum.push(cum[cum.length-1] + s.s));
+  T = { r, steps, cum, total: cum[cum.length-1], elapsed: 0, runStart: 0, running: false, started: null, finished: false, idx: -1, lastSec: null, mult: settings.mult };
+  $('#trEmpty').hidden = true; $('#trainer').hidden = false;
+  $('#trName').textContent = r.name;
+  $('#trDesc').textContent = `${r.tag} · ${fmt(T.total - PREP)} min${T.mult !== 1 ? ' · sostén ' + String(T.mult).replace('.',',') + '×' : ''}`;
+  $('#ring').style.strokeDasharray = CIRC;
+  if (!ticker) ticker = setInterval(tick, 100);
+  renderIdle(); updateControls();
+}
+const curElapsed = () => T.elapsed + (T.running ? (performance.now() - T.runStart) / 1000 : 0);
+
+function start(){
+  if (!T || T.finished) return;
+  ensureAudio();
+  if (!T.started) T.started = new Date();
+  T.runStart = performance.now(); T.running = true;
+  acquireWake(); tick(); updateControls();
+}
+function pause(){
+  if (!T || !T.running) return;
+  T.elapsed = curElapsed(); T.running = false; releaseWake(); updateControls();
+  $('#phase').textContent = 'En pausa';
+}
+function skip(){
+  if (!T || !T.started || T.finished) return;
+  const e = curElapsed(); let i = Math.max(0, T.idx);
+  const target = T.cum[i+1];
+  T.elapsed = Math.min(target + 0.001, T.total); if (T.running) T.runStart = performance.now();
+  tick();
+}
+function tick(){
+  if (!T || !T.started || T.finished) return;
+  const e = curElapsed();
+  if (e >= T.total) { finish(); return; }
+  let i = T.idx < 0 ? 0 : T.idx;
+  while (i < T.steps.length - 1 && T.cum[i+1] <= e) i++;
+  while (i > 0 && T.cum[i] > e) i--;
+  const step = T.steps[i];
+  if (i !== T.idx) { T.idx = i; T.lastSec = null; if (T.running) cue(step); }
+  const remain = T.cum[i+1] - e;
+  const sec = Math.ceil(remain - 1e-6);
+  if (T.running && sec !== T.lastSec) {
+    if (T.lastSec !== null && step.s >= 5 && sec <= 3 && sec >= 1) beep(700, .04, .07);
+    T.lastSec = sec;
+  }
+  render(e, i, remain, sec);
+}
+function render(e, i, remain, sec){
+  const step = T.steps[i];
+  const col = COLORS[step.k];
+  const orb = $('#orb');
+  orb.style.backgroundColor = col; orb.style.color = col;
+  orb.style.transform = `scale(${1 - 0.38 * step.lvl})`;
+  $('#orbNum').textContent = sec;
+  const ring = $('#ring');
+  ring.style.stroke = col;
+  ring.style.strokeDashoffset = CIRC * (1 - Math.min(1, (step.s - remain) / step.s));
+  if (T.running) $('#phase').textContent = step.l;
+  $('#phase').style.color = col;
+  $('#sub').textContent = step.g;
+  const done = Math.max(0, e - PREP), work = T.total - PREP;
+  $('#bar').style.width = (100 * Math.min(1, done / work)) + '%';
+  $('#tElapsed').textContent = fmt(done);
+  $('#tLeft').textContent = '-' + fmt(T.total - e);
+  $('#tStep').textContent = `Paso ${i} de ${T.steps.length - 1}`;
+  const n = T.steps[i+1];
+  $('#next').textContent = n ? `Siguiente: ${n.l} · ${n.s} s` : 'Último paso';
+}
+function renderIdle(){
+  const orb = $('#orb');
+  orb.style.backgroundColor = 'var(--prep)'; orb.style.color = 'var(--prep)'; orb.style.transform = 'scale(1)';
+  $('#orbNum').textContent = fmt(T.total - PREP);
+  $('#ring').style.stroke = 'var(--prep)'; $('#ring').style.strokeDashoffset = CIRC;
+  $('#phase').textContent = 'Lista para empezar'; $('#phase').style.color = '';
+  $('#sub').textContent = `${T.steps.length - 1} pasos · empieza con ${PREP} s de preparación`;
+  $('#bar').style.width = '0%';
+  $('#tElapsed').textContent = '0:00'; $('#tLeft').textContent = '-' + fmt(T.total); $('#tStep').textContent = '';
+  $('#next').textContent = `Primer paso: ${T.steps[1].l} · ${T.steps[1].s} s`;
+}
+function updateControls(){
+  const p = $('#btnPlay');
+  p.textContent = !T.started ? 'Empezar' : T.running ? 'Pausar' : 'Continuar';
+  p.disabled = T.finished;
+  $('#btnSkip').disabled = !T.started || T.finished;
+  $('#btnStop').disabled = !T.started || T.finished;
+}
+function finish(){
+  T.elapsed = T.total; T.running = false; T.finished = true; releaseWake();
+  finishSound();
+  const orb = $('#orb'); orb.style.backgroundColor = 'var(--relax)'; orb.style.color = 'var(--relax)'; orb.style.transform = 'scale(1)';
+  $('#orbNum').textContent = '✓'; $('#ring').style.stroke = 'var(--relax)'; $('#ring').style.strokeDashoffset = 0;
+  $('#phase').textContent = '¡Rutina completada!'; $('#phase').style.color = 'var(--relax)';
+  $('#sub').textContent = ''; $('#next').textContent = ''; $('#bar').style.width = '100%';
+  $('#tLeft').textContent = '-0:00';
+  updateControls();
+  openSave(true);
+}
+function stop(){
+  if (!T || !T.started || T.finished) return;
+  pause();
+  const done = Math.max(0, curElapsed() - PREP);
+  if (done < 5) { loadRoutine(T.r); return; }
+  T.finished = true; updateControls();
+  openSave(false);
+}
+$('#btnPlay').addEventListener('click', () => { if (!T) return; T.running ? pause() : start(); });
+$('#btnSkip').addEventListener('click', skip);
+$('#btnStop').addEventListener('click', stop);
+document.addEventListener('keydown', e => {
+  if (e.code !== 'Space' || !T || !$('#view-entrenar').classList.contains('active')) return;
+  if (document.querySelector('dialog[open]') || /INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName)) return;
+  e.preventDefault(); T.running ? pause() : start();
+});
+$('#optSound').checked = settings.sound; $('#optVib').checked = settings.vibrate;
+$('#optSound').addEventListener('change', e => { settings.sound = e.target.checked; saveSettings(); if (settings.sound) ensureAudio(); });
+$('#optVib').addEventListener('change', e => { settings.vibrate = e.target.checked; saveSettings(); });
+
+/* ---------- Guardar sesión ---------- */
+function ratingWidget(el){
+  el.innerHTML = [1,2,3,4,5].map(n => `<button type="button" data-r="${n}">${n}</button>`).join('');
+  el.dataset.value = '';
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    el.dataset.value = el.dataset.value === b.dataset.r ? '' : b.dataset.r;
+    [...el.children].forEach(c => c.classList.toggle('on', c.dataset.r === el.dataset.value)); };
+}
+let pending = null;
+function openSave(completed){
+  const work = T.total - PREP;
+  const done = completed ? work : Math.max(0, Math.min(work, curElapsed() - PREP));
+  const pct = Math.round(100 * done / work);
+  pending = { id: uid(), rid: T.r.id, name: T.r.name, ts: T.started.toISOString(), dur: Math.round(done), pct, mult: T.mult };
+  $('#saveTitle').textContent = completed ? '¡Sesión completada!' : 'Sesión terminada antes';
+  $('#saveSummary').textContent = `${T.r.name} · ${fmt(done)} min · ${pct} % completado`;
+  $('#saveNote').value = '';
+  ratingWidget($('#saveRating'));
+  $('#saveDlg').showModal();
+}
+$('#saveForm').addEventListener('submit', () => {
+  if (!pending) return;
+  const r = $('#saveRating').dataset.value;
+  pending.rating = r ? Number(r) : null;
+  pending.note = $('#saveNote').value.trim();
+  log.push(pending); saveLog(); pending = null;
+  toast('Sesión guardada en el historial');
+  loadRoutine(T.r);
+});
+$('#saveDiscard').addEventListener('click', () => { pending = null; $('#saveDlg').close(); loadRoutine(T.r); });
+$('#saveDlg').addEventListener('cancel', e => e.preventDefault());
+
+/* ---------- Historial ---------- */
+function renderHistory(){
+  const days = new Set(log.map(x => dayKey(new Date(x.ts))));
+  let streak = 0; const d = new Date();
+  if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  while (days.has(dayKey(d))) { streak++; d.setDate(d.getDate() - 1); }
+  const weekAgo = Date.now() - 7 * 864e5;
+  const week = log.filter(x => new Date(x.ts).getTime() >= weekAgo).length;
+  const mins = Math.round(log.reduce((a, x) => a + (x.dur || 0), 0) / 60);
+  $('#stats').innerHTML = [
+    [log.length, 'sesiones en total'], [streak, streak === 1 ? 'día de racha' : 'días de racha'],
+    [week, 'sesiones en 7 días'], [mins, 'minutos entrenados']
+  ].map(([v,k]) => `<div class="card stat"><div class="v">${v}</div><div class="k">${k}</div></div>`).join('');
+
+  // Calendario: 5 semanas, empieza en lunes
+  const counts = {}; log.forEach(x => { const k = dayKey(new Date(x.ts)); counts[k] = (counts[k] || 0) + 1; });
+  const today = new Date(); today.setHours(0,0,0,0);
+  const startD = new Date(today); startD.setDate(startD.getDate() - ((startD.getDay() + 6) % 7) - 28);
+  let html = ['L','M','X','J','V','S','D'].map(x => `<div class="dl">${x}</div>`).join('');
+  for (let i = 0; i < 35; i++){
+    const c = new Date(startD); c.setDate(startD.getDate() + i);
+    const k = dayKey(c), n = counts[k] || 0;
+    const cls = ['d', n >= 3 ? 'l3' : n === 2 ? 'l2' : n === 1 ? 'l1' : '', k === dayKey(today) ? 'today' : '', c > today ? 'future' : ''].join(' ');
+    html += `<div class="${cls}" title="${c.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})}: ${n} ${n===1?'sesión':'sesiones'}">${c.getDate()}</div>`;
+  }
+  $('#cal').innerHTML = html;
+
+  // Filtro
+  const f = $('#filter'), cur = f.value || 'all';
+  f.innerHTML = `<option value="all">Todas las rutinas</option>` + ROUTINES.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join('');
+  f.value = cur;
+
+  const list = log.filter(x => cur === 'all' || x.rid === cur).sort((a,b) => b.ts.localeCompare(a.ts));
+  if (!list.length) { $('#histList').innerHTML = `<div class="empty card">Todavía no hay sesiones${cur==='all'?'':' de esta rutina'}. Termina una rutina para verla aquí.</div>`; return; }
+  let out = '', lastDay = '';
+  list.forEach(x => {
+    const dt = new Date(x.ts), k = dayKey(dt);
+    if (k !== lastDay) { out += `<div class="day-h">${dt.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>`; lastDay = k; }
+    const pctB = x.pct >= 100 ? `<span class="badge ok">Completa</span>` : `<span class="badge part">${x.pct} %</span>`;
+    out += `<div class="entry">
+      <div class="time">${pad(dt.getHours())}:${pad(dt.getMinutes())}</div>
+      <div class="body">
+        <div class="name">${esc(x.name || (byId(x.rid) || {}).name || x.rid)}</div>
+        <div class="badges">${pctB}<span class="badge">${fmt(x.dur || 0)} min</span>${x.mult && x.mult !== 1 ? `<span class="badge">sostén ${String(x.mult).replace('.',',')}×</span>` : ''}${x.rating ? `<span class="badge">exigencia ${x.rating}/5</span>` : ''}${x.manual ? `<span class="badge">manual</span>` : ''}</div>
+        ${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}
+      </div>
+      <button class="del" data-del="${esc(x.id)}" title="Eliminar" aria-label="Eliminar sesión">✕</button>
+    </div>`;
+  });
+  $('#histList').innerHTML = out;
+}
+$('#filter').addEventListener('change', renderHistory);
+$('#histList').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  if (!confirm('¿Eliminar esta sesión del historial?')) return;
+  log = log.filter(x => x.id !== b.dataset.del); saveLog(); renderHistory();
+});
+
+/* Registro manual */
+$('#btnManual').addEventListener('click', () => {
+  $('#mRoutine').innerHTML = ROUTINES.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join('');
+  const n = new Date(); n.setSeconds(0,0);
+  $('#mDate').value = `${dayKey(n)}T${pad(n.getHours())}:${pad(n.getMinutes())}`;
+  $('#mPct').value = 100; $('#mNote').value = '';
+  ratingWidget($('#mRating'));
+  $('#manualDlg').showModal();
+});
+$('#mCancel').addEventListener('click', () => $('#manualDlg').close());
+$('#manualForm').addEventListener('submit', () => {
+  const r = byId($('#mRoutine').value);
+  const dt = new Date($('#mDate').value);
+  if (!r || isNaN(dt)) return;
+  const pct = Math.max(1, Math.min(100, parseInt($('#mPct').value, 10) || 100));
+  const rating = $('#mRating').dataset.value;
+  log.push({ id: uid(), rid: r.id, name: r.name, ts: dt.toISOString(), dur: Math.round(totalOf(r.build(settings.mult)) * pct / 100),
+    pct, mult: settings.mult, rating: rating ? Number(rating) : null, note: $('#mNote').value.trim(), manual: true });
+  saveLog(); renderHistory(); toast('Sesión registrada');
+});
+
+/* Exportar / importar */
+function download(name, text, type){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+$('#btnExport').addEventListener('click', () => {
+  download(`kegel-respaldo-${dayKey(new Date())}.json`, JSON.stringify({ app: 'kegel-pro', version: 1, exported: new Date().toISOString(), log }, null, 2), 'application/json');
+});
+$('#btnCsv').addEventListener('click', () => {
+  const q = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
+  const rows = [['fecha','hora','rutina','duracion_min','porcentaje','sosten_x','exigencia','manual','nota']];
+  log.slice().sort((a,b) => a.ts.localeCompare(b.ts)).forEach(x => { const d = new Date(x.ts);
+    rows.push([dayKey(d), `${pad(d.getHours())}:${pad(d.getMinutes())}`, x.name, ((x.dur||0)/60).toFixed(1), x.pct, x.mult || 1, x.rating || '', x.manual ? 'si' : 'no', x.note || '']); });
+  download(`kegel-historial-${dayKey(new Date())}.csv`, '﻿' + rows.map(r => r.map(q).join(',')).join('\n'), 'text/csv');
+});
+$('#btnImport').addEventListener('click', () => $('#fileImport').click());
+$('#fileImport').addEventListener('change', e => {
+  const file = e.target.files[0]; if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const data = JSON.parse(rd.result);
+      const arr = Array.isArray(data) ? data : data.log;
+      if (!Array.isArray(arr)) throw new Error('formato');
+      const ids = new Set(log.map(x => x.id)); let added = 0;
+      arr.forEach(x => { if (x && x.id && x.ts && x.rid && !ids.has(x.id)) { log.push(x); ids.add(x.id); added++; } });
+      saveLog(); renderHistory(); toast(`${added} sesiones importadas`);
+    } catch(err) { toast('El archivo no es un respaldo válido'); }
+    e.target.value = '';
+  };
+  rd.readAsText(file);
+});
+$('#btnClear').addEventListener('click', () => {
+  if (!log.length) return;
+  if (!confirm(`Se borrarán ${log.length} sesiones de este navegador y no se pueden recuperar (salvo que tengas un respaldo). ¿Continuar?`)) return;
+  log = []; saveLog(); renderHistory(); toast('Historial borrado');
+});
+
+/* ---------- Inicio ---------- */
+renderRoutines();
+})();
+</script>
+</body>
+</html>
